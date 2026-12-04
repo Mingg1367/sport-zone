@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportZone - Đặt Sân Bóng Đá, Bóng Rổ & Pickleball</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Tùy chỉnh thanh cuộn mượt mà */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .toast-enter { animation: slideIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchMainTab('booking')">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-md shadow-emerald-500/20">
+            <i data-lucide="trophy" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <span class="text-lg font-extrabold tracking-tight text-white">Sport<span class="text-emerald-400">Zone</span></span>
+            <p class="text-[10px] text-slate-400 -mt-1 hidden sm:block">Đặt sân thể thao 24/7</p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1" id="desktop-nav">
+          <!-- Render bằng JS -->
+        </nav>
+
+        <!-- Auth / User Section -->
+        <div class="flex items-center gap-2" id="header-auth">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Bar -->
+      <div class="md:hidden flex items-center gap-1 pb-2.5 overflow-x-auto" id="mobile-nav">
+        <!-- Render bằng JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- VIEW 1: ĐẶT SÂN (PLAYER) -->
+    <section id="view-booking" class="space-y-6">
+      <!-- Hero Banner & Bộ lọc -->
+      <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 rounded-2xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold border border-emerald-500/30 mb-3">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i> Đặt sân nhanh chóng - Xác nhận tức thì
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Chọn sân & Khung giờ thi đấu</h1>
+            <p class="text-slate-300 text-sm mt-1.5 max-w-xl">
+              Hệ thống sân Bóng đá, Bóng rổ và Pickleball tiêu chuẩn. Khung giờ vàng từ <span class="text-amber-400 font-semibold">17:00 - 21:00</span>.
+            </p>
+          </div>
+
+          <!-- Chọn ngày -->
+          <div class="bg-white/10 backdrop-blur-md p-3.5 rounded-xl border border-white/15 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div>
+              <label for="booking-date" class="block text-xs text-slate-300 font-medium mb-1">Ngày đặt sân</label>
+              <input type="date" id="booking-date" onchange="handleDateChange(this.value)"
+                class="bg-slate-900/80 text-white border border-slate-600 rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-400 w-full sm:w-44" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Bộ lọc môn thể thao -->
+        <div class="relative z-10 mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2" id="sport-filters">
+            <!-- Render bằng JS -->
+          </div>
+          <!-- Chú thích màu sắc khung giờ -->
+          <div class="flex flex-wrap items-center gap-3 text-xs text-slate-300">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-white border border-slate-300"></span> Trống</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Đang chọn</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-600"></span> Đã đặt</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Giờ vàng (17h-21h)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danh sách sân -->
+      <div id="courts-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Render bằng JS -->
+      </div>
+    </section>
+
+    <!-- VIEW 2: LỊCH SỬ ĐẶT SÂN CỦA TÔI -->
+    <section id="view-history" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Lịch sử đặt sân của tôi</h2>
+          <p class="text-sm text-slate-500">Theo dõi trạng thái đơn đặt sân và quản lý lịch thi đấu của bạn.</p>
+        </div>
+        <button onclick="switchMainTab('booking')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i> Đặt sân mới
+        </button>
+      </div>
+      <div id="my-bookings-list" class="space-y-4">
+        <!-- Render bằng JS -->
+      </div>
+    </section>
+
+    <!-- VIEW 3: ADMIN DASHBOARD -->
+    <section id="view-admin" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-600">
+            <i data-lucide="shield-check" class="w-4 h-4"></i> Khu vực quản trị
+          </span>
+          <h2 class="text-2xl font-bold text-slate-900">Bảng điều khiển Admin</h2>
+        </div>
+        <!-- Admin Sub-tabs -->
+        <div class="flex flex-wrap gap-1.5 bg-slate-200/70 p-1 rounded-xl" id="admin-subtabs">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+
+      <!-- Nội dung từng tab Admin -->
+      <div id="admin-content">
+        <!-- Render bằng JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-800">Sport<span class="text-emerald-600">Zone</span></span>
+        <span>&copy; 2026 - Hệ thống đặt sân thể thao trực tuyến.</span>
+      </div>
+      <div class="text-xs text-slate-400">Dữ liệu được lưu trữ cục bộ trên trình duyệt (localStorage)</div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL ĐĂNG NHẬP / ĐĂNG KÝ ==================== -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-100">
+      <div class="bg-slate-900 px-6 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2">
+          <i data-lucide="user-circle" class="w-5 h-5 text-emerald-400"></i>
+          <h3 class="font-bold text-lg" id="auth-modal-title">Đăng nhập tài khoản</h3>
+        </div>
+        <button onclick="closeAuthModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Tabs Đăng nhập / Đăng ký -->
+      <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50">
+        <button id="tab-btn-login" onclick="switchAuthTab('login')" class="py-3 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 bg-white">Đăng nhập</button>
+        <button id="tab-btn-register" onclick="switchAuthTab('register')" class="py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700">Đăng ký mới</button>
+      </div>
+
+      <!-- Form Đăng nhập -->
+      <form id="form-login" onsubmit="handleLogin(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Số điện thoại</label>
+          <input type="tel" id="login-phone" required placeholder="VD: 0912345678"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Mật khẩu</label>
+          <input type="password" id="login-password" required placeholder="Nhập mật khẩu"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
+        </div>
+
+        <!-- Nút điền nhanh để trải nghiệm -->
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Trải nghiệm nhanh:</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="quickFillLogin('0900000000', 'admin123')"
+              class="px-3 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+              <i data-lucide="shield" class="w-3.5 h-3.5"></i> Điền nhanh Admin
+            </button>
+            <button type="button" onclick="quickFillLogin('0912345678', '123456')"
+              class="px-3 py-2 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+              <i data-lucide="user" class="w-3.5 h-3.5"></i> Điền nhanh Khách
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-md shadow-emerald-600/20 transition">
+          Đăng nhập
+        </button>
+      </form>
+
+      <!-- Form Đăng ký -->
+      <form id="form-register" onsubmit="handleRegister(event)" class="p-6 space-y-4 hidden">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Họ và tên</label>
+          <input type="text" id="reg-name" required placeholder="Nguyễn Văn A"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Số điện thoại (10 số, bắt đầu bằng 0)</label>
+          <input type="tel" id="reg-phone" required placeholder="09xxxxxxxx"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Mật khẩu (tối thiểu 6 ký tự)</label>
+          <input type="password" id="reg-password" required minlength="6" placeholder="••••••"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-md shadow-emerald-600/20 transition">
+          Tạo tài khoản người chơi
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL THÊM / SỬA SÂN (ADMIN) ==================== -->
+  <div id="court-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden">
+      <div class="bg-slate-900 px-6 py-4 flex items-center justify-between text-white">
+        <h3 class="font-bold text-lg" id="court-modal-title">Thêm sân mới</h3>
+        <button onclick="closeCourtModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-court" onsubmit="handleSaveCourt(event)" class="p-6 space-y-4">
+        <input type="hidden" id="court-id" />
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Tên sân</label>
+          <input type="text" id="court-name" required placeholder="VD: Sân Bóng Đá 5 Người - A3"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Môn thể thao</label>
+            <select id="court-sport" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+              <option value="football">Bóng đá</option>
+              <option value="basketball">Bóng rổ</option>
+              <option value="pickleball">Pickleball</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Trạng thái</label>
+            <select id="court-status" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+              <option value="active">Hoạt động</option>
+              <option value="maintenance">Bảo trì</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Giá giờ thường (VNĐ/h)</label>
+            <input type="number" id="court-price-regular" required min="10000" step="10000" placeholder="200000"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Giá giờ vàng 17h-21h (VNĐ/h)</label>
+            <input type="number" id="court-price-peak" required min="10000" step="10000" placeholder="350000"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Mô tả chi tiết</label>
+          <textarea id="court-desc" rows="2" required placeholder="Cỏ nhân tạo đạt chuẩn, đèn LED chống chói..."
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeCourtModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">Hủy</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm">Lưu thông tin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL XÁC NHẬN TÙY CHỈNH ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg" id="confirm-title">Xác nhận thao tác</h3>
+      </div>
+      <p class="text-sm text-slate-600" id="confirm-message">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">Hủy bỏ</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shadow-sm">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. CẤU HÌNH & HẰNG SỐ
+    // =========================================================================
+    const STORAGE_KEYS = {
+      USERS: 'sz_users_v1',
+      COURTS: 'sz_courts_v1',
+      BOOKINGS: 'sz_bookings_v1',
+      CURRENT_USER: 'sz_current_user_v1'
+    };
+
+    const SPORTS_META = {
+      football: { label: 'Bóng đá', badge: 'bg-emerald-100 text-emerald-800', bar: 'bg-emerald-500', icon: 'circle-dot' },
+      basketball: { label: 'Bóng rổ', badge: 'bg-orange-100 text-orange-800', bar: 'bg-orange-500', icon: 'dribbble' },
+      pickleball: { label: 'Pickleball', badge: 'bg-sky-100 text-sky-800', bar: 'bg-sky-500', icon: 'swords' }
+    };
+
+    // Các khung giờ từ 06:00 đến 22:00 (mỗi ca 1 tiếng: 6 -> 21)
+    const TIME_SLOTS = Array.from({ length: 16 }, (_, i) => i + 6);
+    const PEAK_HOURS = [17, 18, 19, 20]; // Giờ vàng: 17:00 - 21:00
+
+    // Trạng thái ứng dụng
+    let state = {
+      users: [],
+      courts: [],
+      bookings: [],
+      currentUser: null,
+      activeMainTab: 'booking',       // 'booking' | 'history' | 'admin'
+      activeAdminTab: 'overview',     // 'overview' | 'bookings' | 'courts' | 'users'
+      selectedSport: 'all',           // 'all' | 'football' | 'basketball' | 'pickleball'
+      selectedDate: getTodayStr(),
+      // Lưu các khung giờ đang chọn theo từng sân: { [courtId]: [hour1, hour2] }
+      selectedSlotsByCourt: {},
+      // Bộ lọc Admin
+      adminBookingFilterStatus: 'all',
+      adminBookingFilterSport: 'all',
+      adminUserSearch: ''
+    };
+
+    let pendingConfirmCallback = null;
+
+    // =========================================================================
+    // 2. HÀM TIỆN ÍCH (HELPERS)
+    // =========================================================================
+    function getTodayStr() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function formatCurrency(amount) {
+      return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+    }
+
+    function formatHourRange(hour) {
+      const h1 = String(hour).padStart(2, '0') + ':00';
+      const h2 = String(hour + 1).padStart(2, '0') + ':00';
+      return `${h1} - ${h2}`;
+    }
+
+    function isValidVNPhone(phone) {
+      return /^0\d{9}$/.test(phone.trim());
+    }
+
+    function generateId(prefix) {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Hiển thị thông báo Toast mượt mà
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-slate-900 text-white border-l-4 border-emerald-500',
+        error: 'bg-slate-900 text-white border-l-4 border-red-500',
+        info: 'bg-slate-900 text-white border-l-4 border-amber-400'
+      };
+      const icons = {
+        success: 'check-circle-2',
+        error: 'x-circle',
+        info: 'info'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto toast-enter flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl text-sm font-medium ${colors[type] || colors.info}`;
+      toast.innerHTML = `
+        <i data-lucide="${icons[type] || 'info'}" class="w-5 h-5 shrink-0 ${type === 'success' ? 'text-emerald-400' : type === 'error' ? 'text-red-400' : 'text-amber-400'}"></i>
+        <span class="flex-1">${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons({ nodes: [toast] });
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(100%)';
+        toast.style.transition = 'all 0.25s ease-in';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    // Modal xác nhận tùy chỉnh (thay thế confirm())
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      pendingConfirmCallback = onConfirm;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingConfirmCallback = null;
+    }
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      if (typeof pendingConfirmCallback === 'function') {
+        pendingConfirmCallback();
+      }
+      closeConfirmModal();
+    });
+
+    // =========================================================================
+    // 3. KHỞI TẠO DỮ LIỆU MẪU & LOCALSTORAGE
+    // =========================================================================
+    function initStorage() {
+      const today = getTodayStr();
+
+      // 1. Users
+      let users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || 'null');
+      if (!users || !Array.isArray(users) || users.length === 0) {
+        users = [
+          { id: 'u_admin', name: 'Quản trị viên SportZone', phone: '0900000000', password: 'admin123', role: 'admin', createdAt: today },
+          { id: 'u_player1', name: 'Nguyễn Văn An', phone: '0912345678', password: '123456', role: 'player', createdAt: today },
+          { id: 'u_player2', name: 'Trần Thị Bích', phone: '0987654321', password: '123456', role: 'player', createdAt: today }
+        ];
+        localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+      }
+
+      // 2. Courts (6 sân mẫu)
+      let courts = JSON.parse(localStorage.getItem(STORAGE_KEYS.COURTS) || 'null');
+      if (!courts || !Array.isArray(courts) || courts.length === 0) {
+        courts = [
+          {
+            id: 'c_fb1', name: 'Sân Bóng Đá 5 Người - A1', sport: 'football',
+            description: 'Cỏ nhân tạo FIFA Quality, hệ thống đèn LED chống chói, có lưới chắn bóng cao cấp.',
+            priceRegular: 250000, pricePeak: 400000, status: 'active'
+          },
+          {
+            id: 'c_fb2', name: 'Sân Bóng Đá 7 Người - A2', sport: 'football',
+            description: 'Mặt sân rộng rãi tiêu chuẩn thi đấu phong trào, có khu vực khán đài và nước uống miễn phí.',
+            priceRegular: 450000, pricePeak: 650000, status: 'active'
+          },
+          {
+            id: 'c_bb1', name: 'Sân Bóng Rổ Trong Nhà - B1', sport: 'basketball',
+            description: 'Sàn gỗ Maple chuyên nghiệp, bảng rổ kính cường lực, hệ thống điều hòa thoáng mát.',
+            priceRegular: 220000, pricePeak: 350000, status: 'active'
+          },
+          {
+            id: 'c_bb2', name: 'Sân Bóng Rổ Ngoài Trời - B2', sport: 'basketball',
+            description: 'Mặt sân Acrylic chống trơn trượt, không gian thoáng đãng, phù hợp đánh 3x3 và 5x5.',
+            priceRegular: 120000, pricePeak: 200000, status: 'active'
+          },
+          {
+            id: 'c_pk1', name: 'Sân Pickleball Tiêu Chuẩn - P1', sport: 'pickleball',
+            description: 'Mặt sân đạt chuẩn thi đấu USAPA, lưới chuyên dụng, hỗ trợ cho thuê vợt và bóng.',
+            priceRegular: 150000, pricePeak: 250000, status: 'active'
+          },
+          {
+            id: 'c_pk2', name: 'Sân Pickleball Có Mái Che VIP - P2', sport: 'pickleball',
+            description: 'Mái che cao thoáng mát bất chấp nắng mưa, ánh sáng chuẩn thi đấu ban đêm.',
+            priceRegular: 200000, pricePeak: 320000, status: 'active'
+          }
+        ];
+        localStorage.setItem(STORAGE_KEYS.COURTS, JSON.stringify(courts));
+      }
+
+      // 3. Bookings mẫu trong ngày hôm nay
+      let bookings = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKINGS) || 'null');
+      if (!bookings || !Array.isArray(bookings)) {
+        bookings = [
+          {
+            id: 'bk_sample1', userId: 'u_player1', userName: 'Nguyễn Văn An', userPhone: '0912345678',
+            courtId: 'c_fb1', courtName: 'Sân Bóng Đá 5 Người - A1', sport: 'football',
+            date: today, slots: [18, 19], totalPrice: 800000,
+            status: 'confirmed', paid: true, createdAt: new Date().toISOString()
+          },
+          {
+            id: 'bk_sample2', userId: 'u_player2', userName: 'Trần Thị Bích', userPhone: '0987654321',
+            courtId: 'c_pk2', courtName: 'Sân Pickleball Có Mái Che VIP - P2', sport: 'pickleball',
+            date: today, slots: [17, 18], totalPrice: 640000,
+            status: 'pending', paid: false, createdAt: new Date().toISOString()
+          },
+          {
+            id: 'bk_sample3', userId: 'u_player1', userName: 'Nguyễn Văn An', userPhone: '0912345678',
+            courtId: 'c_bb1', courtName: 'Sân Bóng Rổ Trong Nhà - B1', sport: 'basketball',
+            date: today, slots: [9, 10], totalPrice: 440000,
+            status: 'confirmed', paid: false, createdAt: new Date().toISOString()
+          }
+        ];
+        localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(bookings));
+      }
+
+      // 4. Current User
+      const savedUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.CURRENT_USER) || 'null');
+      const currentUser = savedUser ? users.find(u => u.id === savedUser.id) || null : null;
+
+      state.users = users;
+      state.courts = courts;
+      state.bookings = bookings;
+      state.currentUser = currentUser;
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users));
+      localStorage.setItem(STORAGE_KEYS.COURTS, JSON.stringify(state.courts));
+      localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(state.bookings));
+      if (state.currentUser) {
+        localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(state.currentUser));
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+      }
+    }
+
+    // =========================================================================
+    // 4. XÁC THỰC (ĐĂNG NHẬP / ĐĂNG KÝ / ĐĂNG XUẤT)
+    // =========================================================================
+    function openAuthModal(tab = 'login') {
+      switchAuthTab(tab);
+      const modal = document.getElementById('auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+      document.getElementById('form-register').classList.toggle('hidden', isLogin);
+      document.getElementById('auth-modal-title').textContent = isLogin ? 'Đăng nhập tài khoản' : 'Đăng ký tài khoản mới';
+
+      document.getElementById('tab-btn-login').className = isLogin
+        ? 'py-3 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 bg-white'
+        : 'py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700';
+      document.getElementById('tab-btn-register').className = !isLogin
+        ? 'py-3 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 bg-white'
+        : 'py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700';
+    }
+
+    function quickFillLogin(phone, password) {
+      document.getElementById('login-phone').value = phone;
+      document.getElementById('login-password').value = password;
+      showToast('Đã điền thông tin tài khoản mẫu!', 'info');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const phone = document.getElementById('login-phone').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      const user = state.users.find(u => u.phone === phone && u.password === password);
+      if (!user) {
+        showToast('Số điện thoại hoặc mật khẩu không chính xác!', 'error');
+        return;
+      }
+
+      state.currentUser = user;
+      saveData();
+      closeAuthModal();
+      showToast(`Chào mừng ${user.name} đăng nhập thành công!`);
+      renderAll();
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const password = document.getElementById('reg-password').value;
+
+      if (!isValidVNPhone(phone)) {
+        showToast('Số điện thoại không hợp lệ! Vui lòng nhập 10 chữ số bắt đầu bằng 0.', 'error');
+        return;
+      }
+      if (state.users.some(u => u.phone === phone)) {
+        showToast('Số điện thoại này đã được đăng ký! Vui lòng dùng số khác.', 'error');
+        return;
+      }
+
+      const newUser = {
+        id: generateId('u'),
+        name,
+        phone,
+        password,
+        role: 'player',
+        createdAt: getTodayStr()
+      };
+      state.users.push(newUser);
+      state.currentUser = newUser;
+      saveData();
+      document.getElementById('form-register').reset();
+      closeAuthModal();
+      showToast('Đăng ký tài khoản thành công!');
+      renderAll();
+    }
+
+    function handleLogout() {
+      state.currentUser = null;
+      state.activeMainTab = 'booking';
+      saveData();
+      showToast('Đã đăng xuất khỏi hệ thống.', 'info');
+      renderAll();
+    }
+
+    // =========================================================================
+    // 5. ĐIỀU HƯỚNG CHÍNH (NAVIGATION)
+    // =========================================================================
+    function switchMainTab(tab) {
+      if (tab === 'history' && !state.currentUser) {
+        openAuthModal('login');
+        showToast('Vui lòng đăng nhập để xem lịch sử đặt sân.', 'info');
+        return;
+      }
+      if (tab === 'admin' && (!state.currentUser || state.currentUser.role !== 'admin')) {
+        showToast('Bạn không có quyền truy cập khu vực quản trị!', 'error');
+        return;
+      }
+      state.activeMainTab = tab;
+      renderAll();
+    }
+
+    function renderHeader() {
+      const navItems = [
+        { id: 'booking', label: 'Đặt sân', icon: 'calendar-check' },
+      ];
+      if (state.currentUser) {
+        navItems.push({ id: 'history', label: 'Lịch sử của tôi', icon: 'history' });
+      }
+      if (state.currentUser && state.currentUser.role === 'admin') {
+        navItems.push({ id: 'admin', label: 'Quản trị (Admin)', icon: 'layout-dashboard' });
+      }
+
+      const renderNavBtn = (item) => {
+        const active = state.activeMainTab === item.id;
+        return `
+          <button onclick="switchMainTab('${item.id}')"
+            class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition ${
+              active ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'text-slate-300 hover:text-white hover:bg-slate-800'
+            }">
+            <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+            ${item.label}
+          </button>
+        `;
+      };
+
+      document.getElementById('desktop-nav').innerHTML = navItems.map(renderNavBtn).join('');
+      document.getElementById('mobile-nav').innerHTML = navItems.map(renderNavBtn).join('');
+
+      const authEl = document.getElementById('header-auth');
+      if (state.currentUser) {
+        const isAdmin = state.currentUser.role === 'admin';
+        authEl.innerHTML = `
+          <div class="flex items-center gap-2.5 bg-slate-800/90 pl-3 pr-2 py-1.5 rounded-xl border border-slate-700">
+            <div class="text-right hidden sm:block">
+              <div class="text-xs font-bold text-white leading-tight">${escapeHtml(state.currentUser.name)}</div>
+              <div class="text-[11px] text-slate-400 flex items-center justify-end gap-1">
+                ${isAdmin ? '<span class="text-amber-400 font-semibold">Admin</span> • ' : ''}${escapeHtml(state.currentUser.phone)}
+              </div>
+            </div>
+            <button onclick="handleLogout()" title="Đăng xuất"
+              class="p-2 rounded-lg bg-slate-700 hover:bg-red-500/20 hover:text-red-400 text-slate-300 transition">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      } else {
+        authEl.innerHTML = `
+          <button onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 transition">Đăng nhập</button>
+          <button onclick="openAuthModal('register')" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 text-white shadow-md shadow-emerald-500/20 transition">Đăng ký</button>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 6. GIAO DIỆN ĐẶT SÂN (PLAYER)
+    // =========================================================================
+    function handleDateChange(val) {
+      if (!val) return;
+      state.selectedDate = val;
+      state.selectedSlotsByCourt = {};
+      renderBookingView();
+    }
+
+    function setSportFilter(sport) {
+      state.selectedSport = sport;
+      renderBookingView();
+    }
+
+    function getBookedHoursForCourt(courtId, date) {
+      const booked = new Set();
+      state.bookings.forEach(b => {
+        if (b.courtId === courtId && b.date === date && b.status !== 'cancelled') {
+          b.slots.forEach(h => booked.add(h));
+        }
+      });
+      return booked;
+    }
+
+    function toggleSlot(courtId, hour) {
+      const court = state.courts.find(c => c.id === courtId);
+      if (!court || court.status !== 'active') return;
+
+      const booked = getBookedHoursForCourt(courtId, state.selectedDate);
+      if (booked.has(hour)) return;
+
+      const current = state.selectedSlotsByCourt[courtId] || [];
+      if (current.includes(hour)) {
+        state.selectedSlotsByCourt[courtId] = current.filter(h => h !== hour);
+      } else {
+        state.selectedSlotsByCourt[courtId] = [...current, hour].sort((a, b) => a - b);
+      }
+      renderBookingView();
+    }
+
+    function calculateSlotsTotal(court, slots) {
+      return slots.reduce((sum, h) => sum + (PEAK_HOURS.includes(h) ? court.pricePeak : court.priceRegular), 0);
+    }
+
+    function confirmBookingForCourt(courtId) {
+      if (!state.currentUser) {
+        openAuthModal('login');
+        showToast('Vui lòng đăng nhập để hoàn tất đặt sân!', 'info');
+        return;
+      }
+
+      const court = state.courts.find(c => c.id === courtId);
+      const slots = state.selectedSlotsByCourt[courtId] || [];
+      if (!court || slots.length === 0) {
+        showToast('Vui lòng chọn ít nhất 1 khung giờ!', 'error');
+        return;
+      }
+
+      // Kiểm tra lại xem có trùng giờ đã đặt không
+      const booked = getBookedHoursForCourt(courtId, state.selectedDate);
+      if (slots.some(h => booked.has(h))) {
+        showToast('Một số khung giờ bạn chọn vừa có người đặt. Vui lòng chọn lại!', 'error');
+        state.selectedSlotsByCourt[courtId] = [];
+        renderBookingView();
+        return;
+      }
+
+      const totalPrice = calculateSlotsTotal(court, slots);
+      const newBooking = {
+        id: generateId('bk'),
+        userId: state.currentUser.id,
+        userName: state.currentUser.name,
+        userPhone: state.currentUser.phone,
+        courtId: court.id,
+        courtName: court.name,
+        sport: court.sport,
+        date: state.selectedDate,
+        slots: [...slots].sort((a, b) => a - b),
+        totalPrice,
+        status: 'pending',
+        paid: false,
+        createdAt: new Date().toISOString()
+      };
+
+      state.bookings.unshift(newBooking);
+      state.selectedSlotsByCourt[courtId] = [];
+      saveData();
+      showToast(`Đặt sân "${court.name}" thành công! Đơn đang chờ xác nhận.`);
+      renderBookingView();
+    }
+
+    function renderBookingView() {
+      const dateInput = document.getElementById('booking-date');
+      dateInput.value = state.selectedDate;
+      dateInput.min = getTodayStr();
+
+      // Render bộ lọc môn thể thao
+      const filterOptions = [
+        { id: 'all', label: 'Tất cả sân' },
+        { id: 'football', label: '⚽ Bóng đá' },
+        { id: 'basketball', label: '🏀 Bóng rổ' },
+        { id: 'pickleball', label: '🏓 Pickleball' }
+      ];
+      document.getElementById('sport-filters').innerHTML = filterOptions.map(opt => {
+        const active = state.selectedSport === opt.id;
+        return `
+          <button onclick="setSportFilter('${opt.id}')"
+            class="px-4 py-2 rounded-xl text-sm font-semibold transition ${
+              active ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/30' : 'bg-white/10 text-slate-200 hover:bg-white/20'
+            }">
+            ${opt.label}
+          </button>
+        `;
+      }).join('');
+
+      // Lọc sân
+      const filteredCourts = state.courts.filter(c => state.selectedSport === 'all' || c.sport === state.selectedSport);
+      const grid = document.getElementById('courts-grid');
+
+      if (filteredCourts.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-slate-200">
+            <p class="text-slate-500 font-medium">Không tìm thấy sân nào phù hợp với bộ lọc.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filteredCourts.map(court => {
+        const meta = SPORTS_META[court.sport];
+        const isActive = court.status === 'active';
+        const bookedHours = getBookedHoursForCourt(court.id, state.selectedDate);
+        const selectedHours = state.selectedSlotsByCourt[court.id] || [];
+        const total = calculateSlotsTotal(court, selectedHours);
+
+        const slotsHtml = TIME_SLOTS.map(hour => {
+          const isBooked = bookedHours.has(hour);
+          const isSelected = selectedHours.includes(hour);
+          const isPeak = PEAK_HOURS.includes(hour);
+          const label = `${String(hour).padStart(2, '0')}:00`;
+
+          let btnClass = 'bg-white border-slate-200 text-slate-700 hover:border-emerald-400 hover:bg-emerald-50/50';
+          if (!isActive || isBooked) {
+            btnClass = 'bg-slate-200 border-slate-200 text-slate-400 cursor-not-allowed line-through';
+          } else if (isSelected) {
+            btnClass = 'bg-emerald-600 border-emerald-600 text-white shadow-sm ring-2 ring-emerald-200';
+          } else if (isPeak) {
+            btnClass = 'bg-amber-50/70 border-amber-300 text-amber-900 hover:bg-amber-100';
+          }
+
+          return `
+            <button type="button" ${(!isActive || isBooked) ? 'disabled' : `onclick="toggleSlot('${court.id}', ${hour})"`}
+              class="relative py-2 px-1 rounded-lg border text-xs font-semibold transition flex flex-col items-center justify-center ${btnClass}">
+              <span>${label}</span>
+              ${isPeak && !isBooked && isActive ? `<span class="text-[9px] font-bold ${isSelected ? 'text-amber-200' : 'text-amber-600'}">Giờ vàng</span>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col hover:shadow-md transition">
+            <!-- Header sân -->
+            <div class="p-5 border-b border-slate-100">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${meta.badge}">${meta.label}</span>
+                    ${isActive
+                      ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Hoạt động</span>'
+                      : '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200">Đang bảo trì</span>'}
+                  </div>
+                  <h3 class="text-lg font-bold text-slate-900">${escapeHtml(court.name)}</h3>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-xs text-slate-500">Giờ thường</div>
+                  <div class="text-sm font-bold text-slate-800">${formatCurrency(court.priceRegular)}/h</div>
+                  <div class="text-xs text-amber-600 font-semibold mt-0.5">Vàng: ${formatCurrency(court.pricePeak)}/h</div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">${escapeHtml(court.description)}</p>
+            </div>
+
+            <!-- Bảng chọn khung giờ -->
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4 bg-slate-50/50">
+              <div>
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="text-xs font-bold text-slate-700 uppercase tracking-wide">Chọn khung giờ (${state.selectedDate})</span>
+                  <span class="text-xs text-slate-500">Mỗi ca 1 tiếng</span>
+                </div>
+                <div class="grid grid-cols-4 sm:grid-cols-4 gap-2">
+                  ${slotsHtml}
+                </div>
+              </div>
+
+              <!-- Thanh xác nhận đặt sân cho sân này -->
+              ${selectedHours.length > 0 ? `
+                <div class="bg-slate-900 text-white rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
+                  <div>
+                    <div class="text-xs text-slate-300">Đã chọn <span class="font-bold text-emerald-400">${selectedHours.length} giờ</span> (${selectedHours.map(h => h + 'h').join(', ')})</div>
+                    <div class="text-base font-extrabold text-white mt-0.5">Tổng: ${formatCurrency(total)}</div>
+                  </div>
+                  <button onclick="confirmBookingForCourt('${court.id}')"
+                    class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold transition shadow-md shadow-emerald-500/20 flex items-center justify-center gap-1.5">
+                    <i data-lucide="check-circle" class="w-4 h-4"></i> Xác nhận đặt sân
+                  </button>
+                </div>
+              ` : `
+                <div class="text-xs text-slate-400 text-center py-2 border border-dashed border-slate-200 rounded-xl">
+                  ${isActive ? 'Nhấn vào các khung giờ trống ở trên để chọn lịch đặt sân' : 'Sân hiện đang tạm ngưng để bảo trì'}
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. LỊCH SỬ ĐẶT SÂN CỦA NGƯỜI CHƠI
+    // =========================================================================
+    function cancelMyBooking(bookingId) {
+      openConfirmModal(
+        'Hủy đơn đặt sân',
+        'Bạn có chắc chắn muốn hủy đơn đặt sân này không? Khung giờ sẽ được mở lại cho người khác.',
+        () => {
+          const bk = state.bookings.find(b => b.id === bookingId && b.userId === state.currentUser.id);
+          if (bk && bk.status === 'pending') {
+            bk.status = 'cancelled';
+            saveData();
+            showToast('Đã hủy đơn đặt sân thành công.', 'info');
+            renderHistoryView();
+          }
+        }
+      );
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'confirmed') return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Đã xác nhận</span>';
+      if (status === 'cancelled') return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700">Đã hủy</span>';
+      return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Chờ xác nhận</span>';
+    }
+
+    function renderHistoryView() {
+      const container = document.getElementById('my-bookings-list');
+      if (!state.currentUser) return;
+
+      const myBookings = state.bookings.filter(b => b.userId === state.currentUser.id);
+      if (myBookings.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-12 text-center border border-slate-200">
+            <i data-lucide="calendar-x" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+            <h3 class="font-bold text-slate-700">Bạn chưa có đơn đặt sân nào</h3>
+            <p class="text-sm text-slate-500 mt-1">Hãy chọn sân yêu thích và đặt lịch thi đấu ngay hôm nay!</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = myBookings.map(b => {
+        const meta = SPORTS_META[b.sport] || SPORTS_META.football;
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${meta.badge}">${meta.label}</span>
+                ${getStatusBadge(b.status)}
+                ${b.paid
+                  ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">Đã thanh toán</span>'
+                  : '<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600">Chưa thanh toán</span>'}
+              </div>
+              <h3 class="text-base font-bold text-slate-900">${escapeHtml(b.courtName)}</h3>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
+                <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-4 h-4 text-slate-400"></i> ${b.date}</span>
+                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4 text-slate-400"></i> ${b.slots.map(formatHourRange).join(', ')}</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between md:justify-end gap-4 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100">
+              <div class="text-left md:text-right">
+                <div class="text-xs text-slate-500">Tổng tiền</div>
+                <div class="text-lg font-extrabold text-emerald-600">${formatCurrency(b.totalPrice)}</div>
+              </div>
+              ${b.status === 'pending' ? `
+                <button onclick="cancelMyBooking('${b.id}')"
+                  class="px-3.5 py-2 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-xs font-bold transition">
+                  Hủy đơn
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 8. GIAO DIỆN QUẢN TRỊ VIÊN (ADMIN DASHBOARD)
+    // =========================================================================
+    function switchAdminTab(tab) {
+      state.activeAdminTab = tab;
+      renderAdminView();
+    }
+
+    function renderAdminView() {
+      const subtabs = [
+        { id: 'overview', label: 'Tổng quan', icon: 'bar-chart-3' },
+        { id: 'bookings', label: 'Đơn đặt sân', icon: 'clipboard-list' },
+        { id: 'courts', label: 'Quản lý sân', icon: 'map-pin' },
+        { id: 'users', label: 'Người dùng', icon: 'users' }
+      ];
+
+      document.getElementById('admin-subtabs').innerHTML = subtabs.map(t => {
+        const active = state.activeAdminTab === t.id;
+        return `
+          <button onclick="switchAdminTab('${t.id}')"
+            class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition ${
+              active ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+            }">
+            <i data-lucide="${t.icon}" class="w-4 h-4"></i> ${t.label}
+          </button>
+        `;
+      }).join('');
+
+      const container = document.getElementById('admin-content');
+      if (state.activeAdminTab === 'overview') renderAdminOverview(container);
+      else if (state.activeAdminTab === 'bookings') renderAdminBookings(container);
+      else if (state.activeAdminTab === 'courts') renderAdminCourts(container);
+      else if (state.activeAdminTab === 'users') renderAdminUsers(container);
+
+      lucide.createIcons();
+    }
+
+    // --- ADMIN TAB 1: TỔNG QUAN ---
+    function renderAdminOverview(container) {
+      const validBookings = state.bookings.filter(b => b.status !== 'cancelled');
+      const totalRevenue = validBookings.reduce((sum, b) => sum + b.totalPrice, 0);
+
+      const revenueBySport = { football: 0, basketball: 0, pickleball: 0 };
+      validBookings.forEach(b => {
+        if (revenueBySport[b.sport] !== undefined) revenueBySport[b.sport] += b.totalPrice;
+      });
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase">
+              <span>Tổng doanh thu</span>
+              <i data-lucide="banknote" class="w-5 h-5 text-emerald-500"></i>
+            </div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-2">${formatCurrency(totalRevenue)}</div>
+            <div class="text-xs text-emerald-600 mt-1 font-medium">Tính trên đơn chưa hủy</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase">
+              <span>Tổng đơn đặt</span>
+              <i data-lucide="calendar-check-2" class="w-5 h-5 text-blue-500"></i>
+            </div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-2">${state.bookings.length}</div>
+            <div class="text-xs text-slate-500 mt-1">${state.bookings.filter(b => b.status === 'pending').length} đơn chờ duyệt</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase">
+              <span>Tổng số sân</span>
+              <i data-lucide="layout-grid" class="w-5 h-5 text-amber-500"></i>
+            </div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-2">${state.courts.length}</div>
+            <div class="text-xs text-slate-500 mt-1">${state.courts.filter(c => c.status === 'active').length} sân đang hoạt động</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase">
+              <span>Người dùng</span>
+              <i data-lucide="users" class="w-5 h-5 text-purple-500"></i>
+            </div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-2">${state.users.length}</div>
+            <div class="text-xs text-slate-500 mt-1">${state.users.filter(u => u.role === 'player').length} người chơi</div>
+          </div>
+        </div>
+
+        <!-- Doanh thu theo từng môn -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900 mb-4">Doanh thu theo môn thể thao</h3>
+          <div class="space-y-4">
+            ${Object.keys(SPORTS_META).map(sportKey => {
+              const meta = SPORTS_META[sportKey];
+              const rev = revenueBySport[sportKey];
+              const pct = totalRevenue > 0 ? Math.round((rev / totalRevenue) * 100) : 0;
+              return `
+                <div>
+                  <div class="flex items-center justify-between text-sm mb-1.5">
+                    <span class="font-semibold text-slate-700">${meta.label}</span>
+                    <span class="font-bold text-slate-900">${formatCurrency(rev)} <span class="text-xs font-normal text-slate-500">(${pct}%)</span></span>
+                  </div>
+                  <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                    <div class="${meta.bar} h-3 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- ADMIN TAB 2: QUẢN LÝ ĐƠN ĐẶT SÂN ---
+    function updateBookingStatus(id, status) {
+      const bk = state.bookings.find(b => b.id === id);
+      if (!bk) return;
+      bk.status = status;
+      saveData();
+      showToast(status === 'confirmed' ? 'Đã duyệt đơn đặt sân!' : 'Đã hủy đơn đặt sân.', status === 'confirmed' ? 'success' : 'info');
+      renderAdminView();
+    }
+
+    function toggleBookingPaid(id) {
+      const bk = state.bookings.find(b => b.id === id);
+      if (!bk) return;
+      bk.paid = !bk.paid;
+      saveData();
+      showToast(bk.paid ? 'Đã đánh dấu thanh toán!' : 'Đã chuyển về chưa thanh toán.', 'info');
+      renderAdminView();
+    }
+
+    function renderAdminBookings(container) {
+      const filtered = state.bookings.filter(b => {
+        const matchStatus = state.adminBookingFilterStatus === 'all' || b.status === state.adminBookingFilterStatus;
+        const matchSport = state.adminBookingFilterSport === 'all' || b.sport === state.adminBookingFilterSport;
+        return matchStatus && matchSport;
+      });
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70">
+            <h3 class="font-bold text-slate-800">Danh sách đơn đặt sân (${filtered.length})</h3>
+            <div class="flex flex-wrap gap-2">
+              <select onchange="state.adminBookingFilterStatus = this.value; renderAdminView()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
+                <option value="all" ${state.adminBookingFilterStatus === 'all' ? 'selected' : ''}>Tất cả trạng thái</option>
+                <option value="pending" ${state.adminBookingFilterStatus === 'pending' ? 'selected' : ''}>Chờ xác nhận</option>
+                <option value="confirmed" ${state.adminBookingFilterStatus === 'confirmed' ? 'selected' : ''}>Đã xác nhận</option>
+                <option value="cancelled" ${state.adminBookingFilterStatus === 'cancelled' ? 'selected' : ''}>Đã hủy</option>
+              </select>
+              <select onchange="state.adminBookingFilterSport = this.value; renderAdminView()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
+                <option value="all" ${state.adminBookingFilterSport === 'all' ? 'selected' : ''}>Tất cả môn</option>
+                <option value="football" ${state.adminBookingFilterSport === 'football' ? 'selected' : ''}>Bóng đá</option>
+                <option value="basketball" ${state.adminBookingFilterSport === 'basketball' ? 'selected' : ''}>Bóng rổ</option>
+                <option value="pickleball" ${state.adminBookingFilterSport === 'pickleball' ? 'selected' : ''}>Pickleball</option>
+              </select>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 text-slate-500 text-xs uppercase border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-3">Khách hàng</th>
+                  <th class="px-4 py-3">Sân & Thời gian</th>
+                  <th class="px-4 py-3">Tổng tiền</th>
+                  <th class="px-4 py-3">Trạng thái</th>
+                  <th class="px-4 py-3 text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${filtered.length === 0 ? `<tr><td colspan="5" class="px-4 py-8 text-center text-slate-400">Không có đơn đặt sân nào.</td></tr>` : filtered.map(b => `
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="px-4 py-3">
+                      <div class="font-bold text-slate-900">${escapeHtml(b.userName)}</div>
+                      <div class="text-xs text-slate-500">${escapeHtml(b.userPhone)}</div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <div class="font-semibold text-slate-800">${escapeHtml(b.courtName)}</div>
+                      <div class="text-xs text-slate-500">${b.date} • ${b.slots.map(h => h + 'h-' + (h+1) + 'h').join(', ')}</div>
+                    </td>
+                    <td class="px-4 py-3 font-bold text-emerald-700">${formatCurrency(b.totalPrice)}</td>
+                    <td class="px-4 py-3">
+                      <div class="flex flex-col items-start gap-1">
+                        ${getStatusBadge(b.status)}
+                        <span class="text-[11px] font-semibold ${b.paid ? 'text-blue-600' : 'text-slate-400'}">${b.paid ? '✓ Đã thanh toán' : 'Chưa thanh toán'}</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <div class="flex items-center justify-end gap-1.5 flex-wrap">
+                        ${b.status === 'pending' ? `<button onclick="updateBookingStatus('${b.id}', 'confirmed')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Duyệt</button>` : ''}
+                        ${b.status !== 'cancelled' ? `<button onclick="toggleBookingPaid('${b.id}')" class="px-2.5 py-1.5 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs font-semibold">${b.paid ? 'Hoàn TT' : 'Đã TT'}</button>` : ''}
+                        ${b.status !== 'cancelled' ? `<button onclick="updateBookingStatus('${b.id}', 'cancelled')" class="px-2.5 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-semibold">Hủy</button>` : ''}
+                      </div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- ADMIN TAB 3: QUẢN LÝ SÂN ---
+    function openCourtModal(courtId = null) {
+      const form = document.getElementById('form-court');
+      form.reset();
+      if (courtId) {
+        const c = state.courts.find(x => x.id === courtId);
+        if (!c) return;
+        document.getElementById('court-modal-title').textContent = 'Chỉnh sửa thông tin sân';
+        document.getElementById('court-id').value = c.id;
+        document.getElementById('court-name').value = c.name;
+        document.getElementById('court-sport').value = c.sport;
+        document.getElementById('court-status').value = c.status;
+        document.getElementById('court-price-regular').value = c.priceRegular;
+        document.getElementById('court-price-peak').value = c.pricePeak;
+        document.getElementById('court-desc').value = c.description;
+      } else {
+        document.getElementById('court-modal-title').textContent = 'Thêm sân mới';
+        document.getElementById('court-id').value = '';
+      }
+      const modal = document.getElementById('court-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCourtModal() {
+      const modal = document.getElementById('court-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleSaveCourt(e) {
+      e.preventDefault();
+      const id = document.getElementById('court-id').value;
+      const courtData = {
+        name: document.getElementById('court-name').value.trim(),
+        sport: document.getElementById('court-sport').value,
+        status: document.getElementById('court-status').value,
+        priceRegular: Number(document.getElementById('court-price-regular').value),
+        pricePeak: Number(document.getElementById('court-price-peak').value),
+        description: document.getElementById('court-desc').value.trim()
+      };
+
+      if (id) {
+        const idx = state.courts.findIndex(c => c.id === id);
+        if (idx !== -1) state.courts[idx] = { ...state.courts[idx], ...courtData };
+        showToast('Cập nhật thông tin sân thành công!');
+      } else {
+        state.courts.push({ id: generateId('c'), ...courtData });
+        showToast('Đã thêm sân mới thành công!');
+      }
+
+      saveData();
+      closeCourtModal();
+      renderAdminView();
+    }
+
+    function toggleCourtStatus(id) {
+      const c = state.courts.find(x => x.id === id);
+      if (!c) return;
+      c.status = c.status === 'active' ? 'maintenance' : 'active';
+      saveData();
+      showToast(`Đã chuyển "${c.name}" sang trạng thái ${c.status === 'active' ? 'Hoạt động' : 'Bảo trì'}.`, 'info');
+      renderAdminView();
+    }
+
+    function deleteCourt(id) {
+      openConfirmModal('Xóa sân thể thao', 'Bạn có chắc chắn muốn xóa sân này? Thao tác không thể hoàn tác.', () => {
+        state.courts = state.courts.filter(c => c.id !== id);
+        saveData();
+        showToast('Đã xóa sân thành công.', 'info');
+        renderAdminView();
+      });
+    }
+
+    function renderAdminCourts(container) {
+      container.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-slate-800">Danh sách sân (${state.courts.length})</h3>
+          <button onclick="openCourtModal()" class="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm">
+            <i data-lucide="plus" class="w-4 h-4"></i> Thêm sân mới
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${state.courts.map(c => {
+            const meta = SPORTS_META[c.sport];
+            return `
+              <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${meta.badge}">${meta.label}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${c.status === 'active' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}">
+                      ${c.status === 'active' ? 'Hoạt động' : 'Bảo trì'}
+                    </span>
+                  </div>
+                  <h4 class="font-bold text-slate-900 text-base">${escapeHtml(c.name)}</h4>
+                  <p class="text-xs text-slate-500 mt-1">${escapeHtml(c.description)}</p>
+                  <div class="flex gap-4 mt-3 text-xs font-semibold">
+                    <span class="text-slate-700">Thường: ${formatCurrency(c.priceRegular)}/h</span>
+                    <span class="text-amber-600">Giờ vàng: ${formatCurrency(c.pricePeak)}/h</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                  <button onclick="toggleCourtStatus('${c.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+                    ${c.status === 'active' ? 'Bảo trì' : 'Mở lại'}
+                  </button>
+                  <button onclick="openCourtModal('${c.id}')" class="px-3 py-1.5 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs font-semibold">Sửa</button>
+                  <button onclick="deleteCourt('${c.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-semibold">Xóa</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // --- ADMIN TAB 4: QUẢN LÝ NGƯỜI DÙNG (TẠO USER BẰNG SỐ ĐIỆN THOẠI) ---
+    function handleAdminCreateUser(e) {
+      e.preventDefault();
+      const name = document.getElementById('admin-user-name').value.trim();
+      const phone = document.getElementById('admin-user-phone').value.trim();
+      const password = document.getElementById('admin-user-password').value;
+      const role = document.getElementById('admin-user-role').value;
+
+      if (!isValidVNPhone(phone)) {
+        showToast('Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0!', 'error');
+        return;
+      }
+      if (state.users.some(u => u.phone === phone)) {
+        showToast('Số điện thoại này đã tồn tại trong hệ thống!', 'error');
+        return;
+      }
+
+      state.users.unshift({
+        id: generateId('u'),
+        name,
+        phone,
+        password,
+        role,
+        createdAt: getTodayStr()
+      });
+      saveData();
+      showToast(`Đã tạo tài khoản cho ${name} (${phone}) thành công!`);
+      renderAdminView();
+    }
+
+    function deleteUser(userId) {
+      if (state.currentUser && state.currentUser.id === userId) {
+        showToast('Không thể xóa tài khoản đang đăng nhập!', 'error');
+        return;
+      }
+      openConfirmModal('Xóa tài khoản người dùng', 'Bạn có chắc chắn muốn xóa tài khoản này khỏi hệ thống?', () => {
+        state.users = state.users.filter(u => u.id !== userId);
+        saveData();
+        showToast('Đã xóa tài khoản người dùng.', 'info');
+        renderAdminView();
+      });
+    }
+
+    function renderAdminUsers(container) {
+      const q = state.adminUserSearch.toLowerCase().trim();
+      const filteredUsers = state.users.filter(u =>
+        u.name.toLowerCase().includes(q) || u.phone.includes(q)
+      );
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Form Admin tạo trực tiếp User bằng SĐT -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit">
+            <h3 class="font-bold text-slate-900 mb-1 flex items-center gap-2">
+              <i data-lucide="user-plus" class="w-4 h-4 text-emerald-600"></i> Tạo người dùng mới
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">Tạo nhanh tài khoản bằng số điện thoại cho khách hoặc Admin.</p>
+            <form onsubmit="handleAdminCreateUser(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Họ và tên</label>
+                <input type="text" id="admin-user-name" required placeholder="Nguyễn Văn B"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Số điện thoại (10 số)</label>
+                <input type="tel" id="admin-user-phone" required placeholder="09xxxxxxxx"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Mật khẩu</label>
+                <input type="password" id="admin-user-password" required minlength="6" placeholder="Tối thiểu 6 ký tự"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Vai trò</label>
+                <select id="admin-user-role" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                  <option value="player">Người chơi (Player)</option>
+                  <option value="admin">Quản trị viên (Admin)</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-sm transition">
+                Tạo tài khoản
+              </button>
+            </form>
+          </div>
+
+          <!-- Danh sách người dùng -->
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70">
+              <h3 class="font-bold text-slate-800">Danh sách tài khoản (${filteredUsers.length})</h3>
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input type="text" value="${escapeHtml(state.adminUserSearch)}"
+                  oninput="state.adminUserSearch = this.value; renderAdminView()"
+                  placeholder="Tìm theo tên hoặc SĐT..."
+                  class="pl-9 pr-3 py-1.5 rounded-xl border border-slate-300 text-xs w-full sm:w-60 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 text-slate-500 text-xs uppercase border-b border-slate-200">
+                  <tr>
+                    <th class="px-4 py-3">Họ tên</th>
+                    <th class="px-4 py-3">Số điện thoại</th>
+                    <th class="px-4 py-3">Vai trò</th>
+                    <th class="px-4 py-3 text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${filteredUsers.length === 0 ? `<tr><td colspan="4" class="px-4 py-8 text-center text-slate-400">Không tìm thấy người dùng nào.</td></tr>` : filteredUsers.map(u => `
+                    <tr class="hover:bg-slate-50/70">
+                      <td class="px-4 py-3 font-bold text-slate-900">${escapeHtml(u.name)}</td>
+                      <td class="px-4 py-3 font-mono text-slate-700">${escapeHtml(u.phone)}</td>
+                      <td class="px-4 py-3">
+                        ${u.role === 'admin'
+                          ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Admin</span>'
+                          : '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Người chơi</span>'}
+                      </td>
+                      <td class="px-4 py-3 text-right">
+                        ${state.currentUser && state.currentUser.id === u.id
+                          ? '<span class="text-xs text-slate-400 italic">Đang đăng nhập</span>'
+                          : `<button onclick="deleteUser('${u.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-semibold">Xóa</button>`}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. RENDER TỔNG THỂ & KHỞI CHẠY
+    // =========================================================================
+    function renderAll() {
+      renderHeader();
+
+      document.getElementById('view-booking').classList.toggle('hidden', state.activeMainTab !== 'booking');
+      document.getElementById('view-history').classList.toggle('hidden', state.activeMainTab !== 'history');
+      document.getElementById('view-admin').classList.toggle('hidden', state.activeMainTab !== 'admin');
+
+      if (state.activeMainTab === 'booking') renderBookingView();
+      else if (state.activeMainTab === 'history') renderHistoryView();
+      else if (state.activeMainTab === 'admin') renderAdminView();
+
+      lucide.createIcons();
+    }
+
+    // Khởi chạy ứng dụng khi tải trang
+    window.addEventListener('DOMContentLoaded', () => {
+      initStorage();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
